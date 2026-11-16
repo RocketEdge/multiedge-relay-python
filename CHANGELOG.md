@@ -6,6 +6,13 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Dev toolchain upgraded** (no runtime change, nothing to release): black 26.10.1, fastapi 0.163.1,
+  hypothesis 6.170.15, mypy 2.4.1, pytest 9.2.0, pytest-asyncio 1.5.0, ruff 0.17.5, uvicorn 0.54.0;
+  `uv.lock` refreshed (pydantic 2.14.3, cryptography 50.0.2). Runtime floors (`pydantic>=2.7`,
+  `cryptography>=47`) are unchanged: 50.0.1/50.0.2 carry no security fix (OpenSSL/PyO3 rebuilds only).
+
 ## [0.8.1] - 2026-09-30
 
 Documentation release: the PyPI project page now carries the INITIALIZE lifecycle
