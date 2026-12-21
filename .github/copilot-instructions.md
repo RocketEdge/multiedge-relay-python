@@ -42,7 +42,9 @@ client's dialect can only confirm the client's assumptions. Placeholder API keys
 that and the example payload shape.
 
 Sealed mode (relay ADR 0004): all crypto lives in `multiedge_relay/sealed/` behind the
-`[sealed]` extra (`cryptography>=47`); core NEVER imports it (CI core-only job proves
+`[sealed]` extra (`cryptography>=50`: 47.x wheels lack ML-KEM-768, < 50 carries advisories;
+`tests/test_dependency_floors.py` pins it and the 7-day `[tool.uv] exclude-newer` cooldown);
+core NEVER imports it (CI core-only job proves
 it). The sealed envelope v1 wire format is FROZEN by the committed vector
 `tests/fixtures/sealed_v1_vector.json` — changes require `sealed: "v2"` + a new vector.
 Sealing happens in `prepare_signal` after ULID assignment and before DLQ spill; fetched

@@ -99,7 +99,10 @@ silently diverge from what the tag built. Full procedure in `CONTRIBUTING.md`.
    *delivery*.
 10. **Sealed mode (relay ADR 0004): core never imports `sealed`.** The crypto lives
     exclusively in `multiedge_relay/sealed/` behind the `[sealed]` extra
-    (`cryptography>=47`, which ships ML-KEM-768/ML-DSA-65); the core package stays
+    (`cryptography>=50`: 47.x wheels raise `UnsupportedAlgorithm` for ML-KEM-768 and
+    versions below 50 carry advisories; `tests/test_dependency_floors.py` pins the
+    floor, the install-hint text and the 7-day `[tool.uv] exclude-newer` cooldown);
+    the core package stays
     importable and fully functional without it (CI has a core-only job proving it),
     and `Sealer`/`Unsealer` reach core only via `TYPE_CHECKING` + duck-typed params.
     The sealed envelope v1 wire format (AAD = domain‖strategy_id‖client_signal_id‖

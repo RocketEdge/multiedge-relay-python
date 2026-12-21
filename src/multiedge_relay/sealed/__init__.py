@@ -8,7 +8,8 @@ Purpose:
 
 Contract:
     * Requires the optional extra: ``pip install "multiedge-relay[sealed]"``
-      (``cryptography>=47``). Importing this subpackage without it raises an
+      (``cryptography>=50``: the first release whose wheels provide ML-KEM-768 and
+      that no published advisory affects). Importing this subpackage without it raises an
       actionable ``ImportError``; the core SDK never imports this subpackage.
     * Scheme (sealed envelope v1): per-signal 32-byte DEK, ChaCha20-Poly1305
       AEAD over canonical JSON; DEK wrapped per recipient with a hybrid
@@ -26,7 +27,7 @@ try:  # pragma: no cover - exercised via an import-hook test
 except ImportError as exc:  # pragma: no cover - exercised via an import-hook test
     raise ImportError(
         "sealed mode requires the optional dependency: install with "
-        'pip install "multiedge-relay[sealed]"  (cryptography>=47 — ships '
+        'pip install "multiedge-relay[sealed]"  (cryptography>=50 — ships '
         "ML-KEM-768 and ML-DSA-65; plain publishing/subscribing needs no extras)"
     ) from exc
 
