@@ -32,7 +32,7 @@ dependencies = [
 
 [project.optional-dependencies]
 webpubsub = ["azure-messaging-webpubsubclient>=1.0"]
-sealed = ["cryptography>=47"]
+sealed = ["cryptography>=50"]
 
 [project.urls]
 Homepage = "https://multiedge.ai"

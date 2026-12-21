@@ -974,7 +974,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "azure-messaging-webpubsubclient", marker = "extra == 'webpubsub'", specifier = ">=1.0" },
-    { name = "cryptography", marker = "extra == 'sealed'", specifier = ">=47" },
+    { name = "cryptography", marker = "extra == 'sealed'", specifier = ">=50" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "pydantic", specifier = ">=2.7" },
 ]

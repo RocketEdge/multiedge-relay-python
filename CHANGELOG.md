@@ -6,12 +6,35 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **`[sealed]` extra now requires `cryptography>=50`** (was `>=47`). pip accepts any installed
+  version inside a floor and never upgrades it, so an environment holding cryptography 47 got a
+  "satisfied" `multiedge-relay[sealed]` whose sealed mode could not run: the 47.0.0 wheels raise
+  `UnsupportedAlgorithm: ML-KEM-768 is not supported by this backend` (measured 2026-12-21).
+  Versions below 50.0.0 also carry advisories (GHSA-537c-gmf6-5ccf, bundled vulnerable OpenSSL,
+  fixed 48.0.1; GHSA-jwv3-5hgf-82ww and GHSA-m2h6-j472-rp4c, fixed 49.0.0;
+  GHSA-g6cj-pr64-35w5, fixed 50.0.0). The import hint names the same floor;
+  `tests/test_dependency_floors.py` binds the two. Other runtime floors (`httpx>=0.27`,
+  `pydantic>=2.7`, `azure-messaging-webpubsubclient>=1.0`) are unchanged: no advisory affects them.
+
+### Security
+
+- **Release workflow publishes with `pypa/gh-action-pypi-publish` v1.14.3** (was v1.14.2):
+  GHSA-5xjx-3w67-w9x9 (critical) — a revoked CA in the chain Sigstore uses for Trusted Publishing
+  and attestations. The step holds the OIDC token. No package content changes.
+
 ### Changed
 
-- **Dev toolchain upgraded** (no runtime change, nothing to release): black 26.10.1, fastapi 0.163.1,
-  hypothesis 6.170.15, mypy 2.4.1, pytest 9.2.0, pytest-asyncio 1.5.0, ruff 0.17.5, uvicorn 0.54.0;
-  `uv.lock` refreshed (pydantic 2.14.3, cryptography 50.0.2). Runtime floors (`pydantic>=2.7`,
-  `cryptography>=47`) are unchanged: 50.0.1/50.0.2 carry no security fix (OpenSSL/PyO3 rebuilds only).
+- **Dependency cooldown in the repo:** `[tool.uv] exclude-newer = "7 days"`, so `uv lock` never
+  resolves a release younger than a week. On this refresh it held back nine versions the
+  unguarded resolver would have locked (fastapi 0.168.3, hypothesis 6.177.1, mypy 2.5.0,
+  ruff 0.17.8, uvicorn 0.58.0, starlette 1.11.2, urllib3 2.8.1, opentelemetry-api 1.46.2,
+  platformdirs 4.16.0).
+- **Dependencies refreshed:** `uv.lock` now resolves httpx 0.29.0 (only raises its minimum Python
+  to 3.10 and exposes `FunctionAuth`), pydantic 2.14.4, cryptography 51.0.1; dev floors raised to
+  black 26.12.0, fastapi 0.168.0, hypothesis 6.173.3, ruff 0.17.7, uvicorn 0.56.0,
+  cryptography 51.0.1 (earlier in this cycle: mypy 2.4.1, pytest 9.2.0, pytest-asyncio 1.5.0).
 
 ## [0.8.1] - 2026-09-30
 
