@@ -51,4 +51,4 @@ jobs:
       # Pinned to a tag, not the release/v1 branch pointer: this step holds the
       # OIDC token. Attestations are on by default under trusted publishing.
       - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@v1.14.2
+        uses: pypa/gh-action-pypi-publish@v1.14.3
