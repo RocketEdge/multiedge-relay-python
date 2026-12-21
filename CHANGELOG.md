@@ -6,6 +6,17 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-21
+
+Fix release: `multiedge-relay[sealed]` can no longer resolve to a cryptography that cannot
+run sealed mode, and Python 3.15 is supported and tested.
+
+### Added
+
+- **Python 3.15 support.** The full suite passes on 3.15.3. CI tests 3.11–3.15, the trove
+  classifiers name 3.15, and black targets py315. `tests/test_supported_pythons.py` binds
+  the three lists, so a version cannot be advertised without being tested (or the reverse).
+
 ### Fixed
 
 - **`[sealed]` extra now requires `cryptography>=50`** (was `>=47`). pip accepts any installed
