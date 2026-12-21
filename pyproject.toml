@@ -49,14 +49,22 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=5.0",
     "respx>=0.21",
-    "hypothesis>=6.170.15",
-    "ruff>=0.17.5",
-    "black>=26.10.1",
+    "hypothesis>=6.173.3",
+    "ruff>=0.17.7",
+    "black>=26.12.0",
     "mypy>=2.4.1",
-    "fastapi>=0.163.1",
-    "uvicorn>=0.54.0",
-    "cryptography>=47",
+    "fastapi>=0.168.0",
+    "uvicorn>=0.56.0",
+    "cryptography>=51.0.1",
 ]
+
+[tool.uv]
+# Dependency cooldown: never resolve a version published less than 7 days ago
+# (supply-chain guard; needs uv >= 0.9.17 for a relative duration). uv records the
+# resolved cutoff in uv.lock and moves it only on a new resolution such as
+# `uv lock --upgrade`. Exceptions are per package (exclude-newer-package), never by
+# lowering or removing this value.
+exclude-newer = "7 days"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/multiedge_relay"]
