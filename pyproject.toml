@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "multiedge-relay"
-version = "0.8.1"
+version = "0.8.2"
 description = "Official Python SDK for MultiEdge Signal Relay — auditable signal-distribution infrastructure, not execution."
 readme = "README.md"
 license = "Apache-2.0"
@@ -22,6 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Office/Business :: Financial :: Investment",
     "Typing :: Typed",
 ]
@@ -85,7 +86,7 @@ ignore = [
 
 [tool.black]
 line-length = 100
-target-version = ["py311", "py312", "py313", "py314"]
+target-version = ["py311", "py312", "py313", "py314", "py315"]
 
 [tool.mypy]
 strict = true

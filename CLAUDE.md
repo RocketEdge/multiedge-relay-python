@@ -11,7 +11,7 @@ keep them in sync in the same commit.
 ## THE COMMANDS
 
 ```powershell
-uv sync                                   # install (Python 3.14 dev default; supports 3.11–3.14)
+uv sync                                   # install (Python 3.14 dev default; supports 3.11–3.15 — tests/test_supported_pythons.py binds classifiers, CI matrix and black targets)
 uv run pytest -m "not integration"        # unit tests (no network)
 uv run pytest -m integration              # live tests (needs MULTIEDGE_INTEGRATION_URL + key)
 uv run ruff check .                       # lint
