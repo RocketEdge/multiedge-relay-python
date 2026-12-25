@@ -6,6 +6,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The GitHub repository is now `RocketEdge/multiedge-signal-relay-python`.** The package name
+  (`multiedge-relay`), the import name (`multiedge_relay`) and the User-Agent header do not
+  change. GitHub redirects the old address; the project links point to the new one.
+
 ## [0.8.2] - 2026-12-21
 
 Fix release: `multiedge-relay[sealed]` can no longer resolve to a cryptography that cannot

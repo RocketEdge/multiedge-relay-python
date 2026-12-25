@@ -37,9 +37,9 @@ sealed = ["cryptography>=50"]
 
 [project.urls]
 Homepage = "https://multiedge.ai"
-Documentation = "https://github.com/RocketEdge/multiedge-relay-python#readme"
-Repository = "https://github.com/RocketEdge/multiedge-relay-python"
-Changelog = "https://github.com/RocketEdge/multiedge-relay-python/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/RocketEdge/multiedge-signal-relay-python#readme"
+Repository = "https://github.com/RocketEdge/multiedge-signal-relay-python"
+Changelog = "https://github.com/RocketEdge/multiedge-signal-relay-python/blob/main/CHANGELOG.md"
 
 [project.scripts]
 multiedge = "multiedge_relay.cli:main"
